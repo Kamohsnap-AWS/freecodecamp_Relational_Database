@@ -1,13 +1,13 @@
 #!/bin/bash
 
+PSQL="psql -X --username=freecodecamp --dbname=periodic_table --no-align --tuples-only -c"
+
+# Start of Script
+SECRET_NUMBER=$(( $RANDOM % 1000 + 1)) # Generate secret number between 1 - 1000
+
+
+
 : <<'PLAN'
-# FEATURE 1: Random Number Generation
-# - Generate a random integer between 1 and 1000.
-# - Store the secret number in a variable.
-# - Test random number generation.
-# Commit: feat: generate random secret number
-
-
 # FEATURE 2: Main Function and Username
 # - Create the MAIN function.
 # - Prompt the user to enter their username.
