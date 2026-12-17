@@ -29,17 +29,26 @@ MAIN_MENU() {
 }
 
 
+GUESSING_GAME() {
+  # Prints error messages sent to guessing game function
+  if [[ $1 ]]; then
+    echo $1
+  fi
+  # Prompt user for a guess
+  echo "Guess the secret number between 1 and 1000:"
+  read USER_GUESS
+  # Validate user guess ensuring its a number between 1 and 1000
+  if [[ $USER_GUESS =~ ^[0-9]{1,4}$ && $USER_GUESS -ge 1 && $USER_GUESS -le 1000 ]]; then
+    # Starts loop 
+  else
+    GUESSING_GAME "Not a valid number between 1 and 1000! Try again."
+  fi
+}
+
+
 MAIN_MENU
 
 : <<'PLAN'
-
-# FEATURE 3: Guess Input and Validation
-# - Prompt the user to guess the secret number.
-# - Read the user's input.
-# - Validate that the input is an integer.
-# - Display the appropriate message for invalid input.
-# Commit: feat: implement guess input and validation
-
 
 # FEATURE 4: Guessing Loop
 # - Initialize the number of tries.
