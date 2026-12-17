@@ -28,46 +28,42 @@ MAIN_MENU() {
   fi
 }
 
-
 GUESSING_GAME() {
-  # Prints error messages sent to guessing game function
-  if [[ $1 ]]; then
-    echo $1
-  fi
+  # Counter for number of attempts so far
+  GUESS_COUNT=1
   # Prompt user for a guess
   echo "Guess the secret number between 1 and 1000:"
-  read USER_GUESS
-  # Validate user guess ensuring its a number between 1 and 1000
-  if [[ $USER_GUESS =~ ^[0-9]{1,4}$ && $USER_GUESS -ge 1 && $USER_GUESS -le 1000 ]]; then
-    # Starts loop 
-  else
-    GUESSING_GAME "Not a valid number between 1 and 1000! Try again."
-  fi
+  # Starts loop
+  while true; do
+    # Store user guess
+    read USER_GUESS
+    # Validate user guess ensuring its a number between 1 and 1000
+    if [[ $USER_GUESS =~ ^[0-9]{1,4}$ && $USER_GUESS -ge 1 && $USER_GUESS -le 1000 ]]; then
+      # If user was correct, let them know and exit the program
+      if [[ $USER_GUESS -eq $SECRET_NUMBER ]]; then
+        echo "You guessed it in $GUESS_COUNT tries. The secret number was $SECRET_NUMBER. Nice job!"
+        # ADD information to the database before you exit
+        exit 0
+      # If special number was lower than guess
+      elif [[ $USER_GUESS -gt $SECRET_NUMBER ]]; then
+        echo "It's lower than that, guess again:"
+      # If special number was higher than guess
+      else
+        echo "It's higher than that, guess again:"
+      fi
+    # Response for an invalid input
+    else
+      echo "That is not an integer, guess again:"
+    fi
+    # Increments counter at the end of loop
+    (( GUESS_COUNT++ ))
+  done
 }
 
 
 MAIN_MENU
 
 : <<'PLAN'
-
-# FEATURE 4: Guessing Loop
-# - Initialize the number of tries.
-# - Create a while loop.
-# - Continue until the correct number is guessed.
-# - Allow -1 to exit during development and testing.
-# - Keep track of the number of tries.
-# - Determine whether the guess is too high or too low.
-# - Display the appropriate message and reprompt.
-# - Validate each subsequent input.
-# Commit: feat: implement guessing loop and counter
-
-
-# FEATURE 5: Game Completion
-# - Return the total number of tries.
-# - Display the secret number and final winning message.
-# - Terminate the game.
-# Commit: feat: implement game completion
-
 
 # FEATURE 6: Database Integration
 # - Establish the PostgreSQL connection.
