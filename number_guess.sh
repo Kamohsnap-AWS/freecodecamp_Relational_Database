@@ -1,20 +1,37 @@
 #!/bin/bash
 
-PSQL="psql -X --username=freecodecamp --dbname=periodic_table --no-align --tuples-only -c"
+PSQL="psql -X --username=freecodecamp --dbname=ngg_database --no-align --tuples-only -c"
 
 # Start of Script
 SECRET_NUMBER=$(( $RANDOM % 1000 + 1)) # Generate secret number between 1 - 1000
 
+# FEATURE 2: Main Function and Username
 
+MAIN_MENU() {
+  # Prints error messages sent to main menu
+  if [[ $1 ]]; then
+    echo $1
+  fi
+
+  # Prompt username and capture response
+  echo "Enter your username:"
+  read USERNAME
+  # Ensures username is between 1 and 22 characters
+  if [[ $USERNAME =~ ^.{1,22}$ ]]; then
+    echo $USERNAME
+    # Check DB for username and gets user id if they exist
+    USER_ID=$($PSQL "SELECT user_id FROM users WHERE username = '$USERNAME'")
+    echo $USER_ID
+  else
+    # Restarts main menu with instructions for user
+    MAIN_MENU "Username was empty. Please enter a valid username between 1-22 characters!"
+  fi
+}
+
+
+MAIN_MENU
 
 : <<'PLAN'
-# FEATURE 2: Main Function and Username
-# - Create the MAIN function.
-# - Prompt the user to enter their username.
-# - Read and validate username input (1-22 characters).
-# - Reprompt if input is invalid.
-# Commit: feat: create main function and validate username
-
 
 # FEATURE 3: Guess Input and Validation
 # - Prompt the user to guess the secret number.
