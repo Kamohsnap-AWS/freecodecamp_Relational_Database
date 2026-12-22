@@ -24,8 +24,6 @@ DROP DATABASE worldcup;
 CREATE DATABASE worldcup WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'C.UTF-8' LC_CTYPE = 'C.UTF-8';
 
 
-ALTER DATABASE worldcup OWNER TO freecodecamp;
-
 \connect worldcup
 
 SET statement_timeout = 0;
