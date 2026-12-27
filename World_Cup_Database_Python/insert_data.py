@@ -68,9 +68,10 @@ with psycopg.connect(dbname="worldcup") as conn:
                     if curr.statusmessage == "INSERT 0 1":
                         print(f"{game['year']} {game['round']}: {game['winner']} vs {game['opponent']} ({game['winner_goals']}:{game['opponent_goals']}) INSERT SUCCESSFUL")
 
-        # Test Shows teams and their team_id 
+        # Test: Shows teams and their team_id
+        '''
         print(
             curr.execute("SELECT * FROM teams").fetchall(),
             curr.execute("SELECT * FROM games").fetchall()
             )
-                
+        '''     
