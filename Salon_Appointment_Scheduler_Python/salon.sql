@@ -18,13 +18,11 @@ SET row_security = off;
 
 DROP DATABASE IF EXISTS salon;
 --
--- Name: salon; Type: DATABASE; Schema: -; Owner: freecodecamp
+-- Name: salon; Type: DATABASE; Schema: -; Owner: -;
 --
 
 CREATE DATABASE salon WITH TEMPLATE = template0 ENCODING = 'UTF8' LC_COLLATE = 'C.UTF-8' LC_CTYPE = 'C.UTF-8';
 
-
-ALTER DATABASE salon OWNER TO freecodecamp;
 
 \connect salon
 

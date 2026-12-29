@@ -1,29 +1,34 @@
 #!/bin/python3
 
-print("hello world")
+import psycopg
+
+def truncate(curr):
+   # DB Clearing Logic: Checks if DB contains a record
+    curr.execute("SELECT EXISTS (SELECT 1 FROM customers) OR EXISTS (SELECT 1 FROM services) OR EXISTS (SELECT 1 FROM appointments)")
+    # If DB contains a record, we clear the DB
+    if curr.fetchone()[0]:
+        curr.execute("TRUNCATE customers, services, appointments RESTART IDENTITY")
+        print("Database cleared.")
+        # Add current service options to services table and logs the outcome
+        curr.execute("INSERT INTO services(name) VALUES('haircut'), ('color'), ('beardcut'), ('perm'), ('lineup')")
+        print("Services updated.") if curr.statusmessage == "INSERT 0 5" else print("Error inserting services into the database.")
+    # Otherwise, we skip clearing.
+    else:
+        print("Database is already empty.")
+   
+
+def main():
+  with psycopg.connect(dbname="salon") as conn:
+    with conn.cursor() as curr:
+      # Start of salon
+      print("\n~~~~~ MY SALON ~~~~~\n\nWelcome to Our Salon, how can I help you?\n")
+      
+      # truncate(curr)
 
 
+main()
 
-'''#!/bin/bash
-
-PSQL="psql -X --username=freecodecamp --dbname=salon --no-align --tuples-only -c"
-
-# Allows us to Truncate tables in DB when needed for testing
-: <<'SETUP'
-TRUNCATE_DB=$($PSQL "TRUNCATE customers, services, appointments RESTART IDENTITY")
-if [[ $TRUNCATE_DB == 'TRUNCATE TABLE' ]]
-then
-  echo "Data successfully Truncated."
-fi
-
-# Adds current service option to menu
-echo $($PSQL "INSERT INTO services(name) VALUES('haircut'), ('color'), ('beardcut'), ('perm'), ('lineup')")
-SETUP
-
-# Start of salon
-echo -e "\n~~~~~ MY SALON ~~~~~\n"
-echo -e "Welcome to Our Salon, how can I help you?\n"
-
+'''
 MAIN_MENU() {
   # Allows us to print errors when we send them back to the menu.
   if [[ $1 ]]
