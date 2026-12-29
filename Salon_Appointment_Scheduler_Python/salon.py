@@ -104,4 +104,5 @@ def main():
       print("\n~~~~~ MY SALON ~~~~~\n\nWelcome to Our Salon, how can I help you?\n")
       main_menu(curr)
 
-main()
+if __name__ == "__main__":
+    main()

@@ -42,7 +42,7 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: appointments; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: appointments; Type: TABLE; Schema: public; owner: -;
 --
 
 CREATE TABLE public.appointments (
@@ -52,11 +52,8 @@ CREATE TABLE public.appointments (
     "time" character varying(40) NOT NULL
 );
 
-
-ALTER TABLE public.appointments OWNER TO freecodecamp;
-
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE; Schema: public; owner: -;
 --
 
 CREATE SEQUENCE public.appointments_appointment_id_seq
@@ -67,18 +64,14 @@ CREATE SEQUENCE public.appointments_appointment_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER TABLE public.appointments_appointment_id_seq OWNER TO freecodecamp;
-
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE OWNED BY; Schema: public; owner: -;
 --
 
 ALTER SEQUENCE public.appointments_appointment_id_seq OWNED BY public.appointments.appointment_id;
 
-
 --
--- Name: customers; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: customers; Type: TABLE; Schema: public; owner: -;
 --
 
 CREATE TABLE public.customers (
@@ -87,11 +80,8 @@ CREATE TABLE public.customers (
     name character varying(50) NOT NULL
 );
 
-
-ALTER TABLE public.customers OWNER TO freecodecamp;
-
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE; Schema: public; owner: -;
 --
 
 CREATE SEQUENCE public.customers_customer_id_seq
@@ -102,18 +92,14 @@ CREATE SEQUENCE public.customers_customer_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER TABLE public.customers_customer_id_seq OWNER TO freecodecamp;
-
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE OWNED BY; Schema: public; owner: -;
 --
 
 ALTER SEQUENCE public.customers_customer_id_seq OWNED BY public.customers.customer_id;
 
-
 --
--- Name: services; Type: TABLE; Schema: public; Owner: freecodecamp
+-- Name: services; Type: TABLE; Schema: public; owner: -;
 --
 
 CREATE TABLE public.services (
@@ -121,11 +107,8 @@ CREATE TABLE public.services (
     name character varying(20) NOT NULL
 );
 
-
-ALTER TABLE public.services OWNER TO freecodecamp;
-
 --
--- Name: services_service_id_seq; Type: SEQUENCE; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE; Schema: public; owner: -;
 --
 
 CREATE SEQUENCE public.services_service_id_seq
@@ -136,53 +119,48 @@ CREATE SEQUENCE public.services_service_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER TABLE public.services_service_id_seq OWNER TO freecodecamp;
-
 --
--- Name: services_service_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE OWNED BY; Schema: public; owner: -;
 --
 
 ALTER SEQUENCE public.services_service_id_seq OWNED BY public.services.service_id;
 
-
 --
--- Name: appointments appointment_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointment_id; Type: DEFAULT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.appointments ALTER COLUMN appointment_id SET DEFAULT nextval('public.appointments_appointment_id_seq'::regclass);
 
-
 --
--- Name: customers customer_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: customers customer_id; Type: DEFAULT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.customers ALTER COLUMN customer_id SET DEFAULT nextval('public.customers_customer_id_seq'::regclass);
 
 
 --
--- Name: services service_id; Type: DEFAULT; Schema: public; Owner: freecodecamp
+-- Name: services service_id; Type: DEFAULT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.services ALTER COLUMN service_id SET DEFAULT nextval('public.services_service_id_seq'::regclass);
 
 
 --
--- Data for Name: appointments; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: appointments; Type: TABLE DATA; Schema: public; owner: -;
 --
 
 INSERT INTO public.appointments VALUES (1, 1, 3, '12pm');
 
 
 --
--- Data for Name: customers; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: customers; Type: TABLE DATA; Schema: public; owner: -;
 --
 
 INSERT INTO public.customers VALUES (1, '555-555-5555', 'Fabio');
 
 
 --
--- Data for Name: services; Type: TABLE DATA; Schema: public; Owner: freecodecamp
+-- Data for Name: services; Type: TABLE DATA; Schema: public; owner: -;
 --
 
 INSERT INTO public.services VALUES (1, 'haircut');
@@ -193,28 +171,28 @@ INSERT INTO public.services VALUES (5, 'lineup');
 
 
 --
--- Name: appointments_appointment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: appointments_appointment_id_seq; Type: SEQUENCE SET; Schema: public; owner: -;
 --
 
 SELECT pg_catalog.setval('public.appointments_appointment_id_seq', 1, true);
 
 
 --
--- Name: customers_customer_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: customers_customer_id_seq; Type: SEQUENCE SET; Schema: public; owner: -;
 --
 
 SELECT pg_catalog.setval('public.customers_customer_id_seq', 1, true);
 
 
 --
--- Name: services_service_id_seq; Type: SEQUENCE SET; Schema: public; Owner: freecodecamp
+-- Name: services_service_id_seq; Type: SEQUENCE SET; Schema: public; owner: -;
 --
 
 SELECT pg_catalog.setval('public.services_service_id_seq', 5, true);
 
 
 --
--- Name: appointments appointments_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_pkey; Type: CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.appointments
@@ -222,7 +200,7 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: customers customers_phone_key; Type: CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.customers
@@ -230,7 +208,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.customers
@@ -238,7 +216,7 @@ ALTER TABLE ONLY public.customers
 
 
 --
--- Name: services services_name_key; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: services services_name_key; Type: CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.services
@@ -246,7 +224,7 @@ ALTER TABLE ONLY public.services
 
 
 --
--- Name: services services_pkey; Type: CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: services services_pkey; Type: CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.services
@@ -254,7 +232,7 @@ ALTER TABLE ONLY public.services
 
 
 --
--- Name: appointments appointments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_customer_id_fkey; Type: FK CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.appointments
@@ -262,7 +240,7 @@ ALTER TABLE ONLY public.appointments
 
 
 --
--- Name: appointments appointments_service_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: freecodecamp
+-- Name: appointments appointments_service_id_fkey; Type: FK CONSTRAINT; Schema: public; owner: -;
 --
 
 ALTER TABLE ONLY public.appointments
@@ -272,4 +250,3 @@ ALTER TABLE ONLY public.appointments
 --
 -- PostgreSQL database dump complete
 --
-
