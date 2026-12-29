@@ -27,11 +27,11 @@ def main_menu(curr, error=None):
 
   match service_id_selected:
     case "1"|"2"|"3"|"4"|"5":
-        customer_info(curr, service_id_selected)
+        service_booking(curr, service_id_selected)
     case _:
         main_menu(curr, "\nI could not find that service. What service would you like today?")
 
-# Aquires customer phone number, id and name if needed
+# Returns customer name, id and service name
 def customer_info(curr, service_id_selected):
   # Get customer phone number, strip() removes trailing and leading blankspaces
   customer_phone = input("\nWhat is your phone number? (10 digits, no spaces or special characters)\n").strip()
@@ -64,11 +64,22 @@ def customer_info(curr, service_id_selected):
     curr.execute("SELECT name FROM services WHERE service_id = %s", (service_id_selected,))
     service_name_selected = curr.fetchone()[0]
 
-    print(service_id_selected, customer_name, customer_id)
-     
+    return customer_name, customer_id, service_name_selected
 
-def services(curr):
-  pass
+# Handles appoint schedulin  
+def service_booking(curr, service_id_selected):
+  # Get customer info and check to see if its an error value or customer data
+  customer_info_result = customer_info(curr, service_id_selected)
+  if customer_info_result in [1, 2]:
+    return
+
+  customer_name, customer_id, service_name_selected = customer_info_result
+
+  # Prompt user for time for service
+  service_time = input(f"\nWhat time would you like your {service_name_selected}, {customer_name}?\n")
+  curr.execute("INSERT INTO appointments(customer_id, service_id, time) VALUES(%s, %s, %s)", (customer_id, service_id_selected, service_time,))
+  if curr.statusmessage == "INSERT 0 1":
+    print(f"\nI have put you down for a {service_name_selected} at {service_time}, {customer_name}. Take care!")
    
 def main():
   with psycopg.connect(dbname="salon") as conn:
@@ -79,19 +90,3 @@ def main():
       main_menu(curr)
 
 main()
-
-'''
-# Service option 1-5: haircut, color, beardcut, perm, lineup
-SERVICE() {
-  CUSTOMER_INFO || return # Gets customer info to process the service
-  echo -e "\nWhat time would you like your $SERVICE_NAME_SELECTED, $CUSTOMER_NAME?"
-  read SERVICE_TIME
-  SERVICE_TIME_RESULT=$($PSQL "INSERT INTO appointments(customer_id, service_id, time) VALUES($CUSTOMER_ID, $SERVICE_ID_SELECTED, '$SERVICE_TIME')")
-  if [[ $SERVICE_TIME_RESULT == "INSERT 0 1" ]]
-  then
-    echo -e "\nI have put you down for a $SERVICE_NAME_SELECTED at $SERVICE_TIME, $CUSTOMER_NAME."
-  fi
-}
-
-MAIN_MENU
-'''
