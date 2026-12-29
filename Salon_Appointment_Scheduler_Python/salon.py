@@ -15,36 +15,34 @@ def truncate(curr):
     # Otherwise, we skip clearing.
     else:
         print("Database is already empty.")
-   
 
+def main_menu(curr, error=None):
+  # Allows us to print errors when we send them back to the menu.
+  if error:
+    print(error)
+  # Menu display
+  curr.execute("SELECT * FROM services")
+  [print(f"{option[0]}) {option[1]}") for option in curr.fetchall()]
+  service_id_selected = input()
+
+  match service_id_selected:
+    case "1"|"2"|"3"|"4"|"5":
+        print("match")
+    case _:
+        main_menu(curr, "\nI could not find that service. What service would you like today?")
+  
+   
 def main():
   with psycopg.connect(dbname="salon") as conn:
     with conn.cursor() as curr:
+      # truncate(curr)
       # Start of salon
       print("\n~~~~~ MY SALON ~~~~~\n\nWelcome to Our Salon, how can I help you?\n")
-      
-      # truncate(curr)
-
+      main_menu(curr)
 
 main()
 
 '''
-MAIN_MENU() {
-  # Allows us to print errors when we send them back to the menu.
-  if [[ $1 ]]
-  then
-    echo -e "\n$1"
-  fi
-  # Menu display
-  echo "$($PSQL "SELECT * FROM services")" | sed 's/|/) /'
-  read SERVICE_ID_SELECTED
-
-  case $SERVICE_ID_SELECTED in
-    1|2|3|4|5) SERVICE ;;
-    *) MAIN_MENU "I could not find that service. What would you like today?" ;;
-  esac
-}
-
 # Aquires customer phone number, id and name if needed
 CUSTOMER_INFO() {
   # Get customer phone number
